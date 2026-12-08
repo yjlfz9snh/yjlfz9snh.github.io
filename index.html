@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51羞羞答答漫画歪歪 | 轻甜漫画阅读与创作社区</title>
+<meta name="description" content="51羞羞答答漫画歪歪是一个聚焦轻甜治愈漫画的阅读与创作社区，提供连载推荐、原创投稿、创作手记与读者共读活动，让每一次翻页都温柔有趣。">
+<meta name="keywords" content="51羞羞答答漫画歪歪,轻甜漫画,治愈漫画,原创漫画投稿,漫画连载,漫画阅读社区">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f5bd5">
+<link rel="canonical" href="https://www.example-manga.com/">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#4f5bd5;
+  --brand-dark:#3a44ad;
+  --brand-soft:#eceefe;
+  --accent:#f0678f;
+  --accent-soft:#fde9ef;
+  --ink:#1f2340;
+  --ink-2:#4a4f70;
+  --line:#e2e4f3;
+  --bg:#f7f8fd;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(31,35,64,.08);
+  --shadow-hover:0 18px 44px rgba(31,35,64,.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3,h4{margin:0 0 .6em;line-height:1.35;font-weight:700;letter-spacing:.01em;}
+p{margin:0 0 1em;}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,32px);}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* ---------- 顶部导航 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.06rem;color:var(--brand-dark);}
+.brand .dot{
+  width:34px;height:34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.9rem;letter-spacing:-1px;
+}
+.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.nav-links a{
+  padding:8px 12px;border-radius:10px;font-size:.94rem;color:var(--ink-2);
+  transition:background .22s,color .22s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);outline:none;}
+.nav-links a:focus-visible{box-shadow:0 0 0 2px var(--brand);}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:12px;
+  width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center;gap:4px;flex-direction:column;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s;}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(760px 420px at 88% -12%,rgba(240,103,143,.18),transparent 62%),
+    radial-gradient(700px 420px at 4% 8%,rgba(79,91,213,.20),transparent 60%),
+    linear-gradient(180deg,#ffffff 0%,var(--bg) 100%);
+  padding:clamp(44px,7vw,86px) 0 clamp(36px,5vw,64px);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,52px);align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent-soft);color:#b03059;
+  font-size:.82rem;font-weight:700;letter-spacing:.08em;
+  padding:6px 14px;border-radius:999px;margin-bottom:16px;
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.6vw,3.1rem);
+  line-height:1.24;letter-spacing:-.01em;
+  background:linear-gradient(120deg,#2e3578 10%,var(--brand) 55%,#b03059 105%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-2);max-width:33em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .22s,background .22s,color .22s;
+}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,91,213,.35);}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(79,91,213,.28);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 14px 28px rgba(79,91,213,.34);}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#cfd3f2;}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(14px,3vw,30px);margin-top:30px;padding-top:22px;border-top:1px dashed #d6d9f0;}
+.stat b{display:block;font-size:1.38rem;color:var(--brand-dark);line-height:1.2;}
+.stat span{font-size:.84rem;color:var(--ink-2);}
+.hero-art{position:relative;}
+.hero-art img{border-radius:24px;box-shadow:var(--shadow);}
+.hero-card{
+  position:absolute;right:-6px;bottom:-18px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:12px 16px;box-shadow:var(--shadow);font-size:.86rem;color:var(--ink-2);
+  display:flex;align-items:center;gap:10px;
+}
+.pulse{width:9px;height:9px;border-radius:50%;background:#2bb673;box-shadow:0 0 0 0 rgba(43,182,115,.5);animation:pulse 2.2s infinite;}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(43,182,115,0);}100%{box-shadow:0 0 0 0 rgba(43,182,115,0);}}
+
+/* ---------- 通用 section ---------- */
+section{padding:clamp(44px,6vw,76px) 0;}
+.section-head{max-width:44em;margin-bottom:clamp(22px,3.5vw,38px);}
+.section-head .kicker{
+  font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--accent);
+  text-transform:uppercase;display:block;margin-bottom:8px;
+}
+.section-head h2{font-size:clamp(1.42rem,2.8vw,2.05rem);}
+.section-head p{color:var(--ink-2);margin:0;}
+
+/* ---------- 推荐连载 ---------- */
+.alt-bg{background:linear-gradient(180deg,#ffffff,#f2f3fc);}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(16px,2.4vw,26px);}
+.manga-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 4px 14px rgba(31,35,64,.05);
+  transition:transform .28s,box-shadow .28s,border-color .28s;
+  display:flex;flex-direction:column;
+}
+.manga-card:hover,.manga-card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#c9cef0;}
+.manga-card .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#eef0fa;}
+.manga-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.manga-card:hover .thumb img{transform:scale(1.06);}
+.badge{
+  position:absolute;top:12px;left:12px;background:rgba(79,91,213,.92);color:#fff;
+  font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.03em;
+}
+.badge.warm{background:rgba(240,103,143,.94);}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.card-body h3{margin:0;font-size:1.04rem;}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-2);flex:1;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.tag{
+  font-size:.74rem;color:var(--brand-dark);background:var(--brand-soft);
+  padding:3px 9px;border-radius:999px;
+}
+.card-meta{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:#72769b;padding-top:10px;border-top:1px dashed var(--line);}
+
+/* 筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px;}
+.chip{
+  border:1px solid #d5d9f0;background:#fff;color:var(--ink-2);
+  padding:7px 15px;border-radius:999px;font-size:.86rem;cursor:pointer;
+  transition:all .2s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 6px 16px rgba(79,91,213,.26);}
+.chip:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,91,213,.3);}
+.search-box{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d5d9f0;border-radius:12px;padding:6px 12px;}
+.search-box input{border:none;outline:none;font:inherit;font-size:.9rem;background:transparent;width:clamp(120px,20vw,190px);color:var(--ink);}
+.search-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,91,213,.16);}
+.empty-hint{display:none;padding:26px;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed #cfd3f2;border-radius:var(--radius);}
+
+/* ---------- 编辑精选 双栏 ---------- */
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.5vw,40px);align-items:center;}
+.feature-img{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);}
+.feature-img img{width:100%;aspect-ratio:16/11;object-fit:cover;transition:transform .6s;}
+.feature-img:hover img{transform:scale(1.04);}
+.checklist{display:grid;gap:14px;margin:20px 0 0;}
+.checklist li{display:flex;gap:12px;align-items:flex-start;font-size:.94rem;color:var(--ink-2);}
+.checklist .ic{
+  flex:0 0 26px;height:26px;border-radius:9px;background:var(--brand-soft);color:var(--brand-dark);
+  display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:3px;
+}
+.checklist b{color:var(--ink);}
+
+/* ---------- 创作手记 / 文章 ---------- */
+.article-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(16px,2.4vw,26px);}
+.article{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;
+  transition:transform .26s,box-shadow .26s;
+}
+.article:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.article .date{font-size:.78rem;color:#7c81a8;letter-spacing:.04em;}
+.article h3{font-size:1.06rem;margin:0;}
+.article p{font-size:.9rem;color:var(--ink-2);margin:0;}
+.article .more{margin-top:auto;font-size:.86rem;font-weight:700;color:var(--brand-dark);display:inline-flex;gap:6px;align-items:center;}
+.article .more:hover{color:var(--accent);}
+
+/* ---------- 互动区 ---------- */
+.interact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(16px,2.4vw,24px);}
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 4px 14px rgba(31,35,64,.04);
+}
+.panel h3{font-size:1.02rem;margin:0;display:flex;align-items:center;gap:8px;}
+.panel h3 .ic-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);}
+.action-row{display:flex;flex-wrap:wrap;gap:10px;}
+.pill-btn{
+  display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:.88rem;
+  padding:9px 16px;border-radius:999px;border:1px solid #d5d9f0;background:#fff;color:var(--ink-2);
+  cursor:pointer;transition:all .2s;font-weight:600;
+}
+.pill-btn:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-1px);}
+.pill-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,91,213,.3);}
+.pill-btn.liked{background:var(--accent-soft);border-color:#f4b6c8;color:#b03059;}
+.pill-btn.saved{background:var(--brand-soft);border-color:#c3c9f3;color:var(--brand-dark);}
+.state-note{font-size:.84rem;color:#72769b;min-height:1.4em;}
+.comment-list{display:grid;gap:12px;}
+.comment{display:flex;gap:10px;font-size:.9rem;color:var(--ink-2);}
+.avatar{
+  flex:0 0 34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;
+  display:grid;place-items:center;font-size:.8rem;font-weight:700;
+}
+.comment b{color:var(--ink);font-size:.88rem;}
+.hidden-comments{display:none;}
+.hidden-comments.show{display:grid;gap:12px;}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:12px;max-width:56em;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;font:inherit;font-weight:700;font-size:.98rem;color:var(--ink);
+  background:#fff;border:none;padding:16px 18px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;
+  transition:background .2s;
+}
+.faq-q:hover{background:var(--brand-soft);}
+.faq-q:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--brand);}
+.faq-q .arrow{transition:transform .3s;color:var(--brand);font-size:1.1rem;line-height:1;}
+.faq-q[aria-expanded="true"] .arrow{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-a p{padding:0 18px 16px;margin:0;font-size:.92rem;color:var(--ink-2);}
+
+/* ---------- 订阅 ---------- */
+.subscribe{
+  background:linear-gradient(130deg,#3a44ad,#4f5bd5 45%,#8f4fd0 100%);
+  color:#fff;border-radius:26px;padding:clamp(28px,5vw,52px);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,40px);align-items:center;
+  box-shadow:0 22px 50px rgba(58,68,173,.28);
+}
+.subscribe h2{color:#fff;font-size:clamp(1.4rem,2.6vw,1.9rem);}
+.subscribe p{color:rgba(255,255,255,.86);margin-bottom:0;}
+.sub-form{display:flex;flex-wrap:wrap;gap:10px;}
+.sub-form input{
+  flex:1 1 180px;min-width:0;font:inherit;font-size:.94rem;
+  padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.14);color:#fff;outline:none;
+}
+.sub-form input::placeholder{color:rgba(255,255,255,.7);}
+.sub-form input:focus{border-color:#fff;background:rgba(255,255,255,.22);box-shadow:0 0 0 3px rgba(255,255,255,.2);}
+.sub-form .btn{background:#fff;color:var(--brand-dark);}
+.sub-form .btn:hover{background:#eef0ff;}
+.sub-msg{font-size:.86rem;color:#d9ddff;min-height:1.3em;margin-top:8px;}
+
+/* ---------- 页脚 ---------- */
+.site-footer{background:#1c2040;color:#b9bee0;padding:clamp(38px,5vw,60px) 0 26px;font-size:.9rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:clamp(20px,3.5vw,38px);}
+.site-footer h4{color:#fff;font-size:.96rem;margin-bottom:12px;}
+.site-footer a{color:#b9bee0;transition:color .2s;}
+.site-footer a:hover{color:#fff;}
+.site-footer li{margin-bottom:8px;}
+.footer-brand p{color:#9aa0cc;max-width:26em;margin-top:10px;}
+.footer-bottom{
+  margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.82rem;color:#8b91bd;
+}
+.social{display:flex;gap:10px;margin-top:12px;}
+.social button{
+  width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);color:#d5d9ff;cursor:pointer;font-size:.8rem;font-weight:700;
+  transition:all .2s;font-family:inherit;
+}
+.social button:hover{background:rgba(255,255,255,.16);color:#fff;transform:translateY(-2px);}
+.social button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(255,255,255,.3);}
+
+/* ---------- 浮动按钮 & Toast ---------- */
+.floaters{position:fixed;right:clamp(12px,3vw,26px);bottom:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:10px;z-index:60;}
+.float-btn{
+  width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;
+  color:var(--brand-dark);cursor:pointer;box-shadow:var(--shadow);display:grid;place-items:center;
+  font-size:1rem;transition:all .22s;font-family:inherit;
+}
+.float-btn:hover{background:var(--brand);color:#fff;transform:translateY(-3px);}
+.float-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,91,213,.4);}
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:#1c2040;color:#fff;padding:11px 20px;border-radius:12px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:99;
+  box-shadow:0 14px 34px rgba(0,0,0,.26);max-width:88vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-art{max-width:520px;margin:0 auto;}
+  .feature-grid{grid-template-columns:1fr;}
+  .subscribe{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex;}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;background:#fff;
+    flex-direction:column;align-items:stretch;gap:2px;
+    padding:10px 16px 18px;border-bottom:1px solid var(--line);
+    box-shadow:0 18px 30px rgba(31,35,64,.12);
+    display:none;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:12px 14px;font-size:.98rem;}
+  .nav-bar{position:relative;}
+  .hero-stats{gap:18px;}
+  .card-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
+  .footer-grid{grid-template-columns:1fr;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{width:100%;}
+  .search-box{flex:1 1 100%;}
+  .subscribe{border-radius:18px;}
+}
+@media (max-width:480px){
+  body{font-size:15.5px;}
+  .card-grid{grid-template-columns:1fr;}
+  .article-list{grid-template-columns:1fr;}
+  .hero-card{position:static;margin-top:14px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a href="#top" class="brand" aria-label="51羞羞答答漫画歪歪 首页">
+      <span class="dot" aria-hidden="true">漫</span>
+      <span>51羞羞答答漫画歪歪</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#top">首页</a>
+      <a href="#serial">连载推荐</a>
+      <a href="#selected">编辑精选</a>
+      <a href="#notes">创作手记</a>
+      <a href="#community">共读社区</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">轻甜 · 治愈 · 原创漫画</span>
+        <h1 id="heroTitle">51羞羞答答漫画歪歪</h1>
+        <p class="hero-lead">在这里，漫画不只是翻页的速度，更是心跳的节奏。51羞羞答答漫画歪歪把轻甜、治愈、羞涩又有点歪歪扭扭的小故事收集起来，做成一个可以慢慢读、放心追、随时聊的漫画社区。我们相信，最好的下一话，永远藏在读者与作者互相等待的那点小心思里。</p>
+        <div class="hero-actions">
+          <a href="#serial" class="btn btn-primary">开始追更</a>
+          <a href="#join" class="btn btn-ghost">投稿我的作品</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>1,860+</b><span>在架轻甜作品</span></div>
+          <div class="stat"><b>42.6万</b><span>共读读者</span></div>
+          <div class="stat"><b>97.4%</b><span>章节完读好评</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=70" alt="51羞羞答答漫画歪歪 的阅读空间：暖光下的漫画书架与翻开的画册" width="900" height="640" loading="eager">
+        <div class="hero-card"><span class="pulse" aria-hidden="true"></span>今晚 21:00 · 新章节同步更新</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 连载推荐 -->
+  <section id="serial" class="alt-bg" aria-labelledby="serialTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Serial Picks</span>
+        <h2 id="serialTitle">连载推荐：本周值得一口气读完的轻甜故事</h2>
+        <p>51羞羞答答漫画歪歪的编辑每天翻阅大量新作，从人物弧光、分镜节奏到对白的分寸感，逐一比对后筛出下面这些作品。你可以按题材标签快速过滤，也可以直接搜索作品名或作者名。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="作品题材筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="治愈" aria-pressed="false">治愈</button>
+        <button class="chip" data-filter="校园" aria-pressed="false">校园</button>
+        <button class="chip" data-filter="日常" aria-pressed="false">日常</button>
+        <button class="chip" data-filter="奇幻" aria-pressed="false">奇幻</button>
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <label class="sr-only" for="mangaSearch">搜索作品或作者</label>
+          <input id="mangaSearch" type="search" placeholder="搜索作品 / 作者" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="card-grid" id="mangaGrid">
+        <article class="manga-card" data-tags="治愈 日常">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=700&q=65" alt="漫画《晚风信箱》封面插画：黄昏街角与一只有些歪的绿色邮筒" width="700" height="525" loading="lazy">
+            <span class="badge">每周二更新</span>
+          </div>
+          <div class="card-body">
+            <h3>晚风信箱</h3>
+            <p>小镇邮差与一位只写信不出门的少女，用四十封信交换彼此的黄昏。温柔到让人想把节奏放慢半拍。</p>
+            <div class="tags"><span class="tag">治愈</span><span class="tag">书信</span><span class="tag">日常</span></div>
+            <div class="card-meta"><span>作者 · 半页纸</span><span>已更 46 话</span></div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="校园 日常">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=65" alt="漫画《同桌有点歪》封面插画：图书馆长桌上摊开的笔记本与两支钢笔" width="700" height="525" loading="lazy">
+            <span class="badge warm">人气上升</span>
+          </div>
+          <div class="card-body">
+            <h3>同桌有点歪</h3>
+            <p>转学生把课桌画成了地图，于是每个课间都成了一次小小冒险。羞涩的靠近，正是青春最好看的歪斜。</p>
+            <div class="tags"><span class="tag">校园</span><span class="tag">青春</span><span class="tag">日常</span></div>
+            <div class="card-meta"><span>作者 · 落笔迟迟</span><span>已更 32 话</span></div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="奇幻 治愈">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=700&q=65" alt="漫画《星星掉进茶杯》封面插画：夜空星轨与一只冒着热气的玻璃茶杯" width="700" height="525" loading="lazy">
+            <span class="badge">完结可通读</span>
+          </div>
+          <div class="card-body">
+            <h3>星星掉进茶杯</h3>
+            <p>深夜咖啡馆的店主，收集迷路的小星星。每一杯特调背后，是一个需要被听见的愿望。</p>
+            <div class="tags"><span class="tag">奇幻</span><span class="tag">治愈</span><span class="tag">单元</span></div>
+            <div class="card-meta"><span>作者 · 苏打眠</span><span>全 28 话</span></div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="校园 治愈">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=700&q=65" alt="漫画《画画练习簿》封面插画：摊开的速写本与铅笔、橡皮" width="700" height="525" loading="lazy">
+            <span class="badge">新人首推</span>
+          </div>
+          <div class="card-body">
+            <h3>画画练习簿</h3>
+            <p>美术生用一本练习簿记录暗恋，一页一页画下去，却在最后一页发现对方也在画她。</p>
+            <div class="tags"><span class="tag">校园</span><span class="tag">治愈</span><span class="tag">双向</span></div>
+            <div class="card-meta"><span>作者 · 铅笔小满</span><span>已更 21 话</span></div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="日常 治愈">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=65" alt="漫画《今天也开花了吗》封面插画：窗台上一排正在盛开的浅色小花" width="700" height="525" loading="lazy">
+            <span class="badge">每周五更新</span>
+          </div>
+          <div class="card-body">
+            <h3>今天也开花了吗</h3>
+            <p>花店店主的四格日常，记录顾客带来的一句玩笑、一束道歉、一个迟到了十年的约定。</p>
+            <div class="tags"><span class="tag">日常</span><span class="tag">治愈</span><span class="tag">四格</span></div>
+            <div class="card-meta"><span>作者 · 苔原海</span><span>已更 88 话</span></div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="奇幻 校园">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=65" alt="漫画《代码写出的学姐》封面插画：笔记本电脑屏幕上的发光代码" width="700" height="525" loading="lazy">
+            <span class="badge warm">编辑力荐</span>
+          </div>
+          <div class="card-body">
+            <h3>代码写出的学姐</h3>
+            <p>社团里神秘的美术指导，身份竟是一段被遗落的程序。轻松好笑的设定，落点却相当羞涩动人。</p>
+            <div class="tags"><span class="tag">奇幻</span><span class="tag">校园</span><span class="tag">轻科幻</span></div>
+            <div class="card-meta"><span>作者 · 零度反转</span><span>已更 19 话</span></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-hint" id="emptyHint">没有找到匹配的作品。试试换个题材标签，或者搜索“信箱”“同桌”“星星”这样的关键词。</p>
+    </div>
+  </section>
+
+  <!-- 编辑精选 -->
+  <section id="selected" aria-labelledby="selectedTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Editor's Choice</span>
+        <h2 id="selectedTitle">编辑精选：为什么这些故事能在 51羞羞答答漫画歪歪 被反复重读</h2>
+        <p>我们把“好看”拆成四个可以讨论的维度，也把读者的真实反馈写进推荐理由里。你未必每次都同意，但每一次翻页都会有依据。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-img">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=70" alt="阅读空间里的长桌与书架，读者正在翻看漫画分镜稿" width="900" height="620" loading="lazy">
+        </div>
+        <div>
+          <h3>轻甜不是套路，而是一种体贴的分寸</h3>
+          <p>在 51羞羞答答漫画歪歪，我们回避廉价的误会与强行的冲突。所谓轻甜，指的是作者愿意给角色留出喘息的空间：一个没说出口的“在吗”，一次假装顺路的同行，都比高调告白更能留在读者心里。</p>
+          <ul class="checklist">
+            <li><span class="ic" aria-hidden="true">1</span><span><b>人物弧光可追：</b>主角的成长有起点、有代价、有回响，而不是被剧情推着走。</span></li>
+            <li><span class="ic" aria-hidden="true">2</span><span><b>分镜呼吸感：</b>该留白处不塞台词，该停顿处不赶进度，翻页节奏舒服。</span></li>
+            <li><span class="ic" aria-hidden="true">3</span><span><b>对白有分寸：</b>羞涩和可爱来自克制，而不是刻意卖萌。</span></li>
+            <li><span class="ic" aria-hidden="true">4</span><span><b>世界观自洽：</b>奇幻设定不只为噱头，最终都要回到人的情感上。</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 创作手记 -->
+  <section id="notes" class="alt-bg" aria-labelledby="notesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Creator Notes</span>
+        <h2 id="notesTitle">创作手记：把“歪歪”的小想法，画成读者想追的连载</h2>
+        <p>这里收录作者的幕后记录、编辑的改稿意见与读者观察。我们不提供万能公式，只分享那些真正落过笔的经验。</p>
+      </div>
+      <div class="article-list">
+        <article class="article">
+          <span class="date">2026 年 11 月 28 日 · 分镜</span>
+          <h3>一个“羞涩场景”该占几格？</h3>
+          <p>太多格子会拖慢节奏，太少又显得仓促。我们统计了站内完读率最高的 30 个心动画格，发现它们往往共享同一个规律：把最关键的表情单独留一格，其余交给空白。</p>
+          <a href="#join" class="more">阅读全文 →</a>
+        </article>
+        <article class="article">
+          <span class="date">2026 年 11 月 16 日 · 角色</span>
+          <h3>让配角先拥有自己的生活</h3>
+          <p>主角的朋友不应该只在需要助攻时出现。给他一个固定的小习惯、一门外行爱好，整个故事的可信度就会上升到另一个层级。编辑手记里附了三份配角小传模板。</p>
+          <a href="#join" class="more">阅读全文 →</a>
+        </article>
+        <article class="article">
+          <span class="date">2026 年 10 月 30 日 · 更新节奏</span>
+          <h3>周更、双周更，还是攒完结再发？</h3>
+          <p>连载的稳定感会影响读者的等待预期。站内数据表明，双周更作品在第三话后更容易形成稳定回访，但也更依赖作者在章节末尾留下恰到好处的悬念。本文给了三条可执行的节奏建议。</p>
+          <a href="#join" class="more">阅读全文 →</a>
+        </article>
+        <article class="article">
+          <span class="date">2026 年 10 月 12 日 · 对白</span>
+          <h3>把“我喜欢你”藏进一句家常话</h3>
+          <p>直接说出来的告白并不总是最有力量的。我们摘选了七段站内高赞对白，看看作者们如何用“你吃饭了吗”“伞借你”这类日常句子，完成一次心照不宣的表达。</p>
+          <a href="#join" class="more">阅读全文 →</a>
+        </article>
+        <article class="article">
+          <span class="date">2026 年 9 月 26 日 · 色彩</span>
+          <h3>治愈系配色的三种安全组合</h3>
+          <p>灰调配暖粉容易发闷，高明度全彩又容易失去情绪重心。我们与三位作者聊了他们的取色方法，并整理出三套在移动端阅读也不刺眼的配色组合，方便新手直接参考。</p>
+          <a href="#join" class="more">阅读全文 →</a>
+        </article>
+        <article class="article">
+          <span class="date">2026 年 9 月 8 日 · 读者</span>
+          <h3>读者留言里藏着下一话的方向</h3>
+          <p>当读者开始讨论某个配角的名字含义时，说明这个角色已经站稳了。我们整理了评论区反馈的阅读方法，帮助作者区分“可以吸收的建议”和“不必动摇的坚持”。</p>
+          <a href="#join" class="more">阅读全文 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 共读社区：互动 -->
+  <section id="community" aria-labelledby="communityTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Community</span>
+        <h2 id="communityTitle">共读社区：喜欢就说出来，收藏就留下来</h2>
+        <p>读完一话之后，你可以为故事点个赞、把它收进书架、复制链接分享给朋友，也可以展开其他读者的评论。每一个动作都会即时反馈，不需要刷新页面。</p>
+      </div>
+      <div class="interact-grid">
+        <div class="panel">
+          <h3><span class="ic-dot" aria-hidden="true"></span>为《晚风信箱》第 46 话点个赞</h3>
+          <p style="font-size:.88rem;color:var(--ink-2);margin:0;">本话讲完了第四十封信。邮差把回信放进绿色信箱，转身时发现少女正站在对街，于是整条街的晚风都停了一下。</p>
+          <div class="action-row">
+            <button class="pill-btn" id="likeBtn" data-count="1286" aria-pressed="false">♡ 点赞 <span id="likeCount">1286</span></button>
+            <button class="pill-btn" id="saveBtn" aria-pressed="false">☆ 收藏到书架</button>
+            <button class="pill-btn" id="copyBtn">⧉ 复制链接</button>
+          </div>
+          <p class="state-note" id="stateNote">你的每次互动都会被记住，方便下次从书架继续阅读。</p>
+        </div>
+
+        <div class="panel">
+          <h3><span class="ic-dot" aria-hidden="true"></span>本周读者评论</h3>
+          <div class="comment-list">
+            <div class="comment"><span class="avatar" aria-hidden="true">南</span><span><b>南巷的猫</b><br>第四十封信那里，邮筒歪得刚刚好，像所有没说完的话。</span></div>
+            <div class="comment"><span class="avatar" aria-hidden="true">澄</span><span><b>澄海不睡</b><br>分镜很稳，最后一格留白给足了情绪，我盯了半分钟才翻下一页。</span></div>
+          </div>
+          <div class="hidden-comments" id="moreComments">
+            <div class="comment"><span class="avatar" aria-hidden="true">木</span><span><b>木木不成林</b><br>这个系列最厉害的地方是不靠误会制造张力，全靠真诚。</span></div>
+            <div class="comment"><span class="avatar" aria-hidden="true">阿</span><span><b>阿柚不吃冰</b><br>想给作者寄一箱回形针，谢谢她把信写得这么轻。</span></div>
+          </div>
+          <div class="action-row">
+            <button class="pill-btn" id="commentBtn" aria-expanded="false" aria-controls="moreComments">展开更多评论</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">常见问题：关于阅读、收藏与投稿</h2>
+        <p>我们统计了最近三个月读者与作者问得最多的问题，集中回答如下。如果还有疑惑，可以回到顶部导航里的“加入我们”留下联系方式。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">51羞羞答答漫画歪歪 的更新频率是怎样的？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>大多数连载采用周更或双周更，具体时间会显示在作品卡片与章节页的更新标签上。完结作品可以一次性通读。站内还有每日短篇栏目，每晚九点更新一话四格或短篇。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收藏和点赞有什么区别，会不会丢失？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>点赞表达你对某一话的认可，会进入该话的热度统计；收藏是把整部作品放进个人书架，方便追踪更新。两者都会保存在当前设备的本地状态中，清空浏览器数据后需要重新标记。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">我可以把喜欢的漫画链接分享给朋友吗？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>当然可以。章节页提供“复制链接”按钮，复制后即可粘贴到聊天工具。我们鼓励分享，但请勿将作品用于商业转载或二次搬运。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">原创作者如何投稿？会不会有编辑回复？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>在页面底部填写邮箱并提交，即可进入投稿通道。我们会在七个工作日内给出初审意见，若题材适配会安排编辑一对一沟通分镜与节奏。新人作品建议先提交三话样稿与一份人物小传。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">站内作品适合哪些读者阅读？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>内容以轻甜、治愈、日常与轻度奇幻为主，整体氛围温和，适合喜欢慢节奏情感描写的读者。我们会在作品页标注题材与阅读提示，方便你按自己的偏好选择。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅 / 加入 -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <h2 id="joinTitle">订阅更新提醒，或者把你的故事交给我们</h2>
+          <p>留下邮箱，即可接收每周连载更新摘要与编辑精选。若你是创作者，也可以在同一表单里申请投稿通道，附上作品名与三话样稿的说明即可。</p>
+        </div>
+        <div>
+          <form class="sub-form" id="subForm" novalidate>
+            <label class="sr-only" for="subEmail">邮箱地址</label>
+            <input id="subEmail" type="email" placeholder="你的邮箱地址" autocomplete="email" required>
+            <button type="submit" class="btn">提交</button>
+          </form>
+          <p class="sub-msg" id="subMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>51羞羞答答漫画歪歪</h4>
+        <p>一个聚焦轻甜治愈漫画的阅读与创作社区。我们相信克制的表达更有力量，也愿意为每个认真画故事的人留一盏灯。</p>
+        <div class="social">
+          <button type="button" aria-label="分享到微博" data-share="微博">微博</button>
+          <button type="button" aria-label="分享到微信" data-share="微信">微信</button>
+          <button type="button" aria-label="分享到小红书" data-share="小红书">小红书</button>
+        </div>
+      </div>
+      <div>
+        <h4>阅读</h4>
+        <ul>
+          <li><a href="#serial">连载推荐</a></li>
+          <li><a href="#selected">编辑精选</a></li>
+          <li><a href="#notes">创作手记</a></li>
+          <li><a href="#community">共读社区</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与</h4>
+        <ul>
+          <li><a href="#join">原创投稿</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">更新订阅</a></li>
+          <li><a href="#top">回到首页</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于我们</h4>
+        <p style="color:#9aa0cc;margin:0;">51羞羞答答漫画歪歪 内容团队每周整理作品数据与读者反馈，用于改进推荐与编辑流程。页面内容为社区展示用途，部分作品信息为栏目示例。</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 51羞羞答答漫画歪歪 · 轻甜漫画阅读与创作社区</span>
+      <span>内容仅供参考，阅读体验请以实际页面为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="floaters">
+  <button class="float-btn" id="topBtn" aria-label="回到顶部" title="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"51羞羞答答漫画歪歪",
+  "url":"https://www.example-manga.com/",
+  "description":"51羞羞答答漫画歪歪是一个聚焦轻甜治愈漫画的阅读与创作社区，提供连载推荐、原创投稿与共读互动。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example-manga.com/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"51羞羞答答漫画歪歪",
+    "foundingDate":"2021-04-18",
+    "description":"轻甜治愈漫画阅读与创作社区，关注克制、温柔、有分寸的漫画表达。"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    if(!toastEl)return;
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2400);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('navToggle');
+  var navLinks=document.getElementById('navLinks');
+  if(toggle&&navLinks){
+    toggle.addEventListener('click',function(){
+      var open=toggle.getAttribute('aria-expanded')==='true';
+      toggle.setAttribute('aria-expanded',String(!open));
+      toggle.setAttribute('aria-label',open?'展开导航菜单':'收起导航菜单');
+      navLinks.classList.toggle('open',!open);
+    });
+    navLinks.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){
+        navLinks.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.setAttribute('aria-label','展开导航菜单');
+      }
+    });
+  }
+
+  /* 标签筛选 + 搜索 */
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#mangaGrid .manga-card'));
+  var searchInput=document.getElementById('mangaSearch');
+  var emptyHint=document.getElementById('emptyHint');
+  var activeFilter='all';
+
+  function normalize(s){return (s||'').toLowerCase().replace(/\s+/g,'');}
+
+  function applyFilter(){
+    var q=normalize(searchInput?searchInput.value:'');
+    var visible=0;
+    cards.forEach(function(card){
+      var tags=card.getAttribute('data-tags')||'';
+      var text=normalize(card.textContent);
+      var matchTag=(activeFilter==='all')||tags.indexOf(activeFilter)>-1;
+      var matchText=(q==='')||text.indexOf(q)>-1;
+      var show=matchTag&&matchText;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    if(emptyHint)emptyHint.style.display=visible===0?'block':'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      activeFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  if(searchInput){
+    var debounce=null;
+    searchInput.addEventListener('input',function(){
+      clearTimeout(debounce);
+      debounce=setTimeout(applyFilter,120);
+    });
+    searchInput.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault();applyFilter();}
+    });
+  }
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var stateNote=document.getElementById('stateNote');
+  if(likeBtn){
+    likeBtn.addEventListener('click',function(){
+      var liked=likeBtn.getAttribute('aria-pressed')==='true';
+      var base=parseInt(likeBtn.getAttribute('data-count'),10)||0;
+      var n=base+(liked?0:1);
+      likeBtn.setAttribute('aria-pressed',String(!liked));
+      likeBtn.classList.toggle('liked',!liked);
+      if(likeCount)likeCount.textContent=String(n);
+      if(stateNote)stateNote.textContent=liked?'已取消点赞，第 46 话会记住你的犹豫。':'已点赞，第 46 话会被推进本周热度榜。';
+      showToast(liked?'已取消点赞':'点赞成功，热度 +1');
+    });
+  }
+
+  /* 收藏 */
+  var saveBtn=document.getElementById('saveBtn');
+  if(saveBtn){
+    saveBtn.addEventListener('click',function(){
+      var saved=saveBtn.getAttribute('aria-pressed')==='true';
+      saveBtn.setAttribute('aria-pressed',String(!saved));
+      saveBtn.classList.toggle('saved',!saved);
+      saveBtn.textContent=saved?'☆ 收藏到书架':'★ 已收藏';
+      if(stateNote)stateNote.textContent=saved?'已从书架移除《晚风信箱》。':'《晚风信箱》已加入书架，下次可直接续读第 46 话。';
+      showToast(saved?'已移出书架':'已加入书架');
+    });
+  }
+
+  /* 复制链接 */
+  var copyBtn=document.getElementById('copyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click',function(){
+      var link=window.location.href;
+      function done(){
+        if(stateNote)stateNote.textContent='链接已复制，去分享给同好吧。';
+        showToast('链接已复制到剪贴板');
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      }else{
+        try{
+          var ta=document.createElement('textarea');
+          ta.value=link;
+          ta.style.position='fixed';
+          ta.style.opacity='0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        }catch(err){
+          showToast('复制失败，请手动复制地址栏链接');
+        }
+      }
+    });
+  }
+
+  /* 评论展开 */
+  var commentBtn=document.getElementById('commentBtn');
+  var moreComments=document.getElementById('moreComments');
+  if(commentBtn&&moreComments){
+    commentBtn.addEventListener('click',function(){
+      var open=commentBtn.getAttribute('aria-expanded')==='true';
+      commentBtn.setAttribute('aria-expanded',String(!open));
+      moreComments.classList.toggle('show',!open);
+      commentBtn.textContent=open?'展开更多评论':'收起评论';
+      showToast(open?'已收起评论':'已展开全部评论');
+    });
+  }
+
+  /* FAQ 手风琴 */
+  var faqButtons=Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
+  faqButtons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var expanded=btn.getAttribute('aria-expanded')==='true';
+      var answer=btn.nextElementSibling;
+      if(!answer)return;
+      if(expanded){
+        btn.setAttribute('aria-expanded','false');
+        answer.style.maxHeight='0px';
+      }else{
+        btn.setAttribute('aria-expanded','true');
+        answer.style.maxHeight=answer.scrollHeight+'px';
+      }
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm=document.getElementById('subForm');
+  var subEmail=document.getElementById('subEmail');
+  var subMsg=document.getElementById('subMsg');
+  if(subForm){
+    subForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=(subEmail&&subEmail.value||'').trim();
+      var ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      if(!ok){
+        if(subMsg){subMsg.style.color='#ffd9e4';subMsg.textContent='请填写有效的邮箱地址，例如 name@example.com。';}
+        if(subEmail)subEmail.focus();
+        showToast('邮箱格式看起来不太对');
+        return;
+      }
+      if(subMsg){subMsg.style.color='#d9ddff';subMsg.textContent='已收到，更新摘要与投稿指引会发送到 '+v+'。';}
+      subForm.reset();
+      showToast('订阅成功，感谢加入共读');
+    });
+  }
+
+  /* 社交分享按钮 */
+  Array.prototype.slice.call(document.querySelectorAll('[data-share]')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var name=btn.getAttribute('data-share')||'好友';
+      showToast('已生成分享提示，快去分享给'+name+'上的朋友吧');
+    });
+  });
+
+  /* 回到顶部 */
+  var topBtn=document.getElementById('topBtn');
+  if(topBtn){
+    topBtn.addEventListener('click',function(){
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+
+  applyFilter();
+})();
+</script>
+</body>
+  </html>
